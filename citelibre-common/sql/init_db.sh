@@ -8,6 +8,8 @@ mariadb --user=root -h $INIT_DATABASE_HOST -e "create database $INIT_DATABASE_NA
 
 echo "[INIT DB] process init dump or sql files"
 for filename in /sql/*.sql; do
+  # no SQL file mounted (Lutece 8: empty database, schema created by Liquibase)
+  [ -e "$filename" ] || continue
   echo "[INIT DB] process file $filename"
   mariadb --user=root -h $INIT_DATABASE_HOST -D $INIT_DATABASE_NAME < $filename
 done

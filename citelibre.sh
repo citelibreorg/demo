@@ -166,9 +166,13 @@ logs() {
   check_app "$app"
   check_docker
   [ -n "$(docker ps -q --filter "name=^citelibre-$app$")" ] || fail "citelibre-$app is not running."
-  # Lutece writes its logs in WEB-INF/logs, not on the container output
-  docker exec "citelibre-$app" sh -c \
-    "cd /opt/applications/apache-tomcat/webapps/citelibre-$app/WEB-INF/logs && tail -n 50 -F application.log error.log"
+  # Lutece 7 (Tomcat) writes its logs in WEB-INF/logs, Lutece 8 (Open Liberty) on the container output
+  local dir="/opt/applications/apache-tomcat/webapps/citelibre-$app/WEB-INF/logs"
+  if docker exec "citelibre-$app" test -d "$dir" 2>/dev/null; then
+    docker exec "citelibre-$app" sh -c "cd $dir && tail -n 50 -F application.log error.log"
+  else
+    docker logs --tail 50 -f "citelibre-$app"
+  fi
 }
 
 command=${1:-start}

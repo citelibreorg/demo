@@ -215,8 +215,15 @@ function Show-Logs([string]$App) {
     Assert-App $App
     Assert-Docker
     if (-not (Test-ContainerRunning "citelibre-$App")) { Stop-WithError "citelibre-$App is not running." }
-    # Lutece writes its logs in WEB-INF/logs, not on the container output
-    docker exec "citelibre-$App" sh -c "cd /opt/applications/apache-tomcat/webapps/citelibre-$App/WEB-INF/logs && tail -n 50 -F application.log error.log"
+    # Lutece 7 (Tomcat) writes its logs in WEB-INF/logs, Lutece 8 (Open Liberty) on the container output
+    $dir = "/opt/applications/apache-tomcat/webapps/citelibre-$App/WEB-INF/logs"
+    docker exec "citelibre-$App" test -d $dir 2>$null
+    if ($LASTEXITCODE -eq 0) {
+        docker exec "citelibre-$App" sh -c "cd $dir && tail -n 50 -F application.log error.log"
+    }
+    else {
+        docker logs --tail 50 -f "citelibre-$App"
+    }
 }
 
 $command = 'start'
