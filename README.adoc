@@ -279,11 +279,22 @@ CITELIBRE_IMAGE_VERSION=2.0.2 docker compose -f citelibre-rendezvous/docker-comp
 
 The databases are created on the first start only: `stop` / `start` (or `up` again) keeps the data, `down` removes it. The Lutece logs are in the `rendezvous-logs` named volume (`CITELIBRE_DOCKER_VOLUME_PATH` in the `.env`, which also accepts an absolute host path).
 
-=== Launch a CiteLibre Service'EZ instance
-**TODO**
-
 === Launch a CiteLibre Particip'EZ instance
-**TODO**
+
+Same as RendezVous, with the `citelibre/packaging-participez` image (`mvn clean package -Passembly,participez,docker` in the `packaging` repository):
+
+[source,bash]
+----
+./citelibre.sh start participez
+# or
+docker compose -f citelibre-participez/docker-compose.yml up [-d]
+----
+
+- Back office at http://localhost/citelibre-participez/jsp/admin/AdminMenu.jsp : admin@citelibre.org/citelibre
+- Front office at http://localhost/citelibre-participez/jsp/site/Portal.jsp : test@citelibre.org/citelibre
+
+=== Launch a CiteLibre Service'EZ instance
+**TODO**: the Service'EZ package is not complete yet in the `packaging` repository, and has no demo data set.
 
 == 🧪 End-to-end tests
 
