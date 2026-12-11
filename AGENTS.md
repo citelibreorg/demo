@@ -64,6 +64,8 @@ CiteLibre is split into three sibling repositories (usually cloned side by side)
   `00-init.sql` dump (workflow 1, states 1-2, action 1, tasks 1-2 already taken).
   Workflow mails go to Mailpit (`mail.server=mailpit` in the image). Action icons are left
   NULL: the BO appointment list builds a broken relative URL for them.
+- `02-auth-keycloak.sql` uses upserts on `core_datastore`: a dump exported from a real
+  instance already holds the plugin status keys, and a plain INSERT stops the import.
 - Lutece logs go to a named volume `<app>-logs` (`CITELIBRE_DOCKER_VOLUME_PATH`), not
   a host folder: a bind mount is created root-owned on Linux.
 - Keycloak runs with `KC_CACHE: local`: the DB dump holds a stale `JGROUPS_PING` row.
