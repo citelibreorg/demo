@@ -4,6 +4,9 @@ services:
   serviceez-db:
     container_name: citelibre-serviceez-db
     image: mariadb:10.6
+    # plugin-workflow 7 declares lock_date "TIMESTAMP DEFAULT NULL": MariaDB 10.6 makes it NOT NULL
+    # DEFAULT current_timestamp, which locks every new resource (default of MySQL 8 and MariaDB 10.10+)
+    command: --explicit-defaults-for-timestamp=ON
     environment:
       MARIADB_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
       MARIADB_USER: "${MYSQL_USER}"
