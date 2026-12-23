@@ -210,8 +210,7 @@ services:
       - ./httpd/conf/httpd-info.conf:/usr/local/apache2/conf/httpd-info.conf
       - ./httpd/conf/extra/httpd-default.conf:/usr/local/apache2/conf/extra/httpd-default.conf
       - ./httpd/conf/extra/httpd-mpm.conf:/usr/local/apache2/conf/extra/httpd-mpm.conf
-      - ./httpd/doc/index.html:/usr/local/apache2/htdocs/index.html
-      - ./httpd/doc/images/citelibre.png:/usr/local/apache2/htdocs/images/citelibre.png
+      - ./httpd/doc:/usr/local/apache2/htdocs:ro
     ports:
       - "80:80"
     networks:

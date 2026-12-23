@@ -1,185 +1,121 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CiteLibre app Portal</title>
-
-    <style>
-        *,*::before,*::after{box-sizing:border-box}
-        body,h1,h2,h3,p{margin:0}
-        button,input{font:inherit}
-        :root{
-            --bg:#0b0f14;--surface:#0b0f14;--text:#e5e7eb;--muted:#94a3b8;--line:#1f2937;--accent:#3b82f6;--radius:6px;
-            --font-ui:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
-        }
-        body{background:var(--bg);color:var(--text);font-family:var(--font-ui);line-height:1.45}
-        .container{max-width:1180px;margin-inline:auto;padding:16px}
-        header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
-        .nav{display:flex;align-items:center;justify-content:space-between}
-        .brand{display:flex;align-items:center;gap:10px;font-weight:600}
-        .brand .logo{inline-size:18px;block-size:18px;border-radius:3px;background:var(--accent)}
-        .panel{border:1px solid var(--line);border-radius:var(--radius);padding:12px}
-        .hero{padding-block:12px}
-        .hero-grid{display:grid;gap:12px}
-        .search{position:relative;margin-top:10px}
-        .search input{width:100%;padding:8px 32px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
-        .search svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.7}
-        .notice{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:6px}
-        .dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
-        .section{margin-top:16px}
-        .section h2{font-size:14px;font-weight:650;margin-bottom:6px;color:var(--muted);text-transform:uppercase}
-        .grid{display:grid;gap:8px}
-        @media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-        .card{display:flex;align-items:flex-start;gap:12px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);justify-content:space-between}
-        .avatar{width:32px;height:32px;flex-shrink:0;background:#fff;border-radius:6px;padding:4px;display:flex;align-items:center;justify-content:center}
-        .avatar img{width:100%;height:100%;object-fit:contain}
-        .card[hidden]{display:none}
-        .card h3{font-size:14px;font-weight:600;margin-bottom:4px}
-        .card p{font-size:12px;color:var(--muted);margin-bottom:6px}
-        .open{display:inline}
-		.open a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--accent);color:#fff;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.3px;transition:background .2s,transform .1s}
-        .open a svg{width:14px;height:14px;stroke:currentColor;stroke-width:2}
-        .open a:hover{background:color-mix(in oklab,var(--accent),#000 15%);transform:translateY(-1px)}
-        footer{margin-top:20px;border-top:1px solid var(--line);padding-block:12px;color:var(--muted);font-size:12px}
-    </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CiteLibre demo</title>
+	<link rel="icon" href="/images/favicon-citelibre.svg">
+	<style>
+		/* Colors and font of the CiteLibre theme, nothing loaded from another site */
+		@font-face { font-family: Montserrat; font-weight: 400; src: url(/fonts/Montserrat-Regular.woff2) format("woff2"); font-display: swap; }
+		@font-face { font-family: Montserrat; font-weight: 600; src: url(/fonts/Montserrat-SemiBold.woff2) format("woff2"); font-display: swap; }
+		@font-face { font-family: Montserrat; font-weight: 700; src: url(/fonts/Montserrat-Bold.woff2) format("woff2"); font-display: swap; }
+		:root {
+			color-scheme: light dark;
+			--ink: #0A1A2B; --title: #0E3968; --soft: #495E7E; --link: #2A52E0; --page: #fff; --band: #EEF3FF; --line: #D5DCE5; --mark: #3C67FF; --on-mark: #fff;
+			--city: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 260' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M60 90l50-29 50 29-50 29zM60 90v170M160 90v170M110 119v141M74 118l22 13M74 142l22 13M74 166l22 13M74 190l22 13M124 131l22-13M124 155l22-13M124 179l22-13M160 150l50-29 50 29-50 29zM260 150v110M210 179v81M174 178l22 13M174 202l22 13M224 191l22-13M224 215l22-13M260 50l50-29 50 29-50 29zM260 50v100M360 50v210M310 79v181M274 78l22 13M274 102l22 13M274 126l22 13M274 150l22 13M324 91l22-13M324 115l22-13M324 139l22-13M324 163l22-13M324 187l22-13M360 170l50-29 50 29-50 29zM460 170v90M410 199v61M374 198l22 13M424 211l22-13'/%3E%3C/svg%3E");
+		}
+		@media (prefers-color-scheme: dark) {
+			:root { --ink: #E7EBF0; --title: #fff; --soft: #B8C3D1; --link: #A7BCFF; --page: #212529; --band: #071F32; --line: #495E7E; --mark: #A7BCFF; --on-mark: #071F32; }
+		}
+		* { box-sizing: border-box; }
+		body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.6 Montserrat, Arial, sans-serif; }
+		.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+		a { color: var(--link); text-underline-offset: .2em; }
+		a:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
+		h1, h2, h3 { margin: 0; color: var(--title); line-height: 1.2; }
+		h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.02em; }
+		h2 { font-size: 1.4rem; margin-bottom: 1.25rem; }
+		h3 { font-size: 1.2rem; }
+		p { margin: .5rem 0 0; }
+		ul { list-style: none; margin: 0; padding: 0; }
+		code { font-size: .9em; }
+		.top { padding-block: 1rem; }
+		.top img { display: block; height: 2.6rem; }
+		.band { position: relative; background: var(--band); overflow: hidden; }
+		.band .wrap { padding-block: 3rem; }
+		.band p { max-width: 34em; }
+		.band::after { content: ""; position: absolute; inset-block: 1.25rem 0; right: max(1.25rem, calc((100% - 68rem) / 2)); width: 22rem; background: var(--mark); opacity: .5; -webkit-mask: var(--city) no-repeat right bottom / contain; mask: var(--city) no-repeat right bottom / contain; }
+		main { padding-block: 3rem; display: grid; gap: 3.5rem; }
+		.apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.5rem 3rem; }
+		.apps li { border-top: 3px solid var(--mark); padding-top: 1rem; display: flex; flex-direction: column; }
+		.apps .go { margin-top: auto; padding-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+		.main { background: var(--mark); color: var(--on-mark); font-weight: 600; text-decoration: none; padding: .7rem 1.1rem; border-radius: 6px; }
+		.main:hover { text-decoration: underline; }
+		.off { display: none; color: var(--soft); }
+		.stopped { border-color: var(--line) !important; }
+		.stopped .off { display: block; }
+		.stopped .go { display: none; }
+		dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.5rem; margin: 0; }
+		dt { font-weight: 600; } dd { margin: 0; }
+		.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); column-gap: 3rem; }
+		.tools li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: .7rem; border-top: 1px solid var(--line); }
+		.tools a { font-weight: 600; } .tools span { color: var(--soft); }
+		.tools .stopped a { color: var(--soft); text-decoration: none; pointer-events: none; }
+		.tools .stopped span::after { content: " (not started)"; }
+		[hidden] { display: none !important; }
+		@media (max-width: 45rem) { .band::after { width: 14rem; opacity: .2; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .75rem; } .tools { grid-template-columns: 1fr; } }
+	</style>
 </head>
 <body>
 <header>
-    <div class="container nav">
-        <div class="brand"><div class="logo"></div><span>CiteLibre app Portal</span></div>
-    </div>
+	<div class="wrap top"><picture><source srcset="/images/logo-pack-light.min.svg" media="(prefers-color-scheme: dark)"><img src="/images/logo-pack-dark.min.svg" alt="CiteLibre"></picture></div>
+	<div class="band"><div class="wrap">
+		<h1>CiteLibre demo</h1>
+		<p>Online services for cities, on this computer. Try them as a user, then as an agent.</p>
+	</div></div>
 </header>
-
-<main class="container">
-    <section class="hero">
-        <div class="hero-grid">
-            <div class="panel">
-                <h1 class="title">Welcome to the CiteLibre portal!</h1>
-                <p class="subtitle">Find and launch your applications.</p>
-            </div>
-            <aside class="panel">
-                <div class="notice"><span class="dot"></span><strong>All systems operational</strong></div>
-            </aside>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>Common applications</h2>
-        <div class="grid">
-            <!-- Keycloak -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/keycloak.svg" alt="Keycloak logo"/></div>
-                <div>
-                    <h3>Keycloak</h3>
-                    <p>Open source identity and access management for modern applications and services.</p>
-                    <div class="open"><a href="/keycloak" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Elasticsearch -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/elasticsearch.svg" alt="Elasticsearch logo"/></div>
-                <div>
-                    <h3>Elasticsearch</h3>
-                    <p>Distributed search and analytics engine for all types of data, including text, numeric, geospatial, and more.</p>
-                    <div class="open"><a href="/elasticsearch" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Kibana -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/kibana.svg" alt="Kibana logo"/></div>
-                <div>
-                    <h3>Kibana</h3>
-                    <p>Visualization and exploration tool for Elasticsearch data with dashboards and charts.</p>
-                    <div class="open"><a href="/kibana" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Solr -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/apachesolr.svg" alt="Apache Solr logo"/></div>
-                <div>
-                    <h3>Apache Solr</h3>
-                    <p>Open source search platform built on Apache Lucene for full‑text, vector, and geospatial search.</p>
-                    <div class="open"><a href="/apache-solr/solr" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Matomo -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/matomo.svg" alt="Matomo logo"/></div>
-                <div>
-                    <h3>Matomo</h3>
-                    <p>Web analytics platform providing insights into visitor behavior while respecting privacy.</p>
-                    <div class="open"><a href="/matomo/index.php" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Adminer -->
-            <article class="card">
-                <div class="avatar"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/adminer.svg" alt="Adminer logo"/></div>
-                <div>
-                    <h3>Adminer</h3>
-                    <p>Lightweight database management tool with a simple web-based interface.</p>
-                    <div class="open"><a href="/adminer" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- Mailpit -->
-            <article class="card">
-                <div class="avatar"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='4' width='20' height='16' rx='2'/><path d='m22 7-10 6L2 7'/></svg>" alt="Mailpit logo"/></div>
-                <div>
-                    <h3>Mailpit</h3>
-                    <p>Email testing tool catching every email sent by the CiteLibre services.</p>
-                    <div class="open"><a href="/mailpit/" target="_blank" rel="noopener">Open Application <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-        </div>
-    </section>
-	
-	<section class="section">
-        <h2>CiteLibre packages</h2>
-        <div class="grid">
-			<!-- CiteLibre Rendez-vous -->
-            <article class="card">
-                <div class="avatar"><img src="/images/citelibre.png" alt="CiteLibre logo"/></div>
-                <div>
-                    <h3>CiteLibre Rendez-vous</h3>
-                    <p>A pre-package of the CiteLibre application with appointment management features.</p>
-                    <div class="open"><a href="/citelibre-rendezvous/jsp/admin/AdminMenu.jsp" target="_blank" rel="noopener">Open BO<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                    <div class="open"><a href="/citelibre-rendezvous/" target="_blank" rel="noopener">Open FO <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- User guide, optional container: the card is only shown when it answers -->
-            <article class="card" id="user-guide" hidden>
-                <div class="avatar"><img src="/images/citelibre.png" alt="CiteLibre logo"/></div>
-                <div>
-                    <h3>CiteLibre user guide</h3>
-                    <p>Step by step help for the users and the agents (in French).</p>
-                    <div class="open"><a href="/aide/" target="_blank" rel="noopener">Open the guide <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-
-            <!-- CiteLibre ParticipEZ -->
-            <article class="card">
-                <div class="avatar"><img src="/images/citelibre.png" alt="CiteLibre logo"/></div>
-                <div>
-                    <h3>CiteLibre ParticipEZ</h3>
-                    <p>A pre-package of the CiteLibre application with ParticipEZ features.</p>
-                    <div class="open"><a href="/citelibre-participez/jsp/admin/AdminMenu.jsp" target="_blank" rel="noopener">Open BO<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                    <div class="open"><a href="/citelibre-participez/" target="_blank" rel="noopener">Open FO <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7-9 9"/></svg></a></div>
-                </div>
-            </article>
-		</div>
-    </section>
+<main class="wrap">
+	<section>
+		<h2>Services</h2>
+		<ul class="apps">
+			<li data-check="/citelibre-rendezvous/jsp/site/Portal.jsp">
+				<h3>RendezVous</h3>
+				<p>Book, cancel and manage appointments.</p>
+				<p class="off">Not started: <code>./citelibre.sh start rendezvous</code></p>
+				<p class="go"><a class="main" href="/citelibre-rendezvous/jsp/site/Portal.jsp?page=appointment&amp;view=getViewFormList">Open as a user</a> <a href="/citelibre-rendezvous/jsp/admin/AdminMenu.jsp">Open as an agent</a></p>
+			</li>
+			<li data-check="/citelibre-participez/jsp/site/Portal.jsp">
+				<h3>Particip'EZ</h3>
+				<p>Report a problem in the street and follow it up.</p>
+				<p class="off">Not started: <code>./citelibre.sh start participez</code></p>
+				<p class="go"><a class="main" href="/citelibre-participez/jsp/site/Portal.jsp">Open as a user</a> <a href="/citelibre-participez/jsp/admin/AdminMenu.jsp">Open as an agent</a></p>
+			</li>
+			<li data-check="/citelibre-serviceez/jsp/site/Portal.jsp">
+				<h3>ServiceEZ</h3>
+				<p>Create online forms and process the requests. Starts empty.</p>
+				<p class="off">Not started: <code>./citelibre.sh start serviceez</code></p>
+				<p class="go"><a class="main" href="/citelibre-serviceez/jsp/site/Portal.jsp">Open as a user</a> <a href="/citelibre-serviceez/jsp/admin/AdminMenu.jsp">Open as an agent</a></p>
+			</li>
+		</ul>
+	</section>
+	<section>
+		<h2>Demo accounts</h2>
+		<dl>
+			<dt>User</dt><dd><code>test@citelibre.org</code>, password <code>citelibre</code></dd>
+			<dt>Agent</dt><dd><code>admin@citelibre.org</code>, password <code>citelibre</code></dd>
+		</dl>
+		<!-- optional container, https://github.com/citelibreorg/doc: only shown when it answers -->
+		<p id="doc" hidden><a href="/aide/">Read the user documentation</a> (in French)</p>
+	</section>
+	<section>
+		<h2>Tools of the platform</h2>
+		<ul class="tools">
+			<li data-check="/mailpit/"><a href="/mailpit/">Mailpit</a><span>every email sent by the services</span></li>
+			<li data-check="/keycloak/admin/"><a href="/keycloak/admin/">Keycloak</a><span>accounts and single sign-on</span></li>
+			<li data-check="/kibana/"><a href="/kibana/">Kibana</a><span>dashboards on the appointments</span></li>
+			<li data-check="/matomo/index.php"><a href="/matomo/index.php">Matomo</a><span>web analytics</span></li>
+			<li data-check="/apache-solr/solr/"><a href="/apache-solr/solr/">Solr</a><span>search index, zones of the map</span></li>
+			<li data-check="/elasticsearch/"><a href="/elasticsearch/">Elasticsearch</a><span>data of the dashboards</span></li>
+			<li data-check="/adminer/"><a href="/adminer/">Adminer</a><span>databases of the applications</span></li>
+		</ul>
+	</section>
 </main>
-
-<footer class="container">© <span id="year"></span> CiteLibre.org</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();
-fetch('/aide/',{method:'HEAD'}).then(r=>{document.getElementById('user-guide').hidden=!r.ok}).catch(()=>{});</script>
+<script>
+// The demo can run with some of the services only: tell the ones that do not answer (the proxy answers 5xx)
+const answers = url => fetch(url, { method: 'HEAD', redirect: 'manual' }).then(r => r.status < 500, () => false);
+document.querySelectorAll('[data-check]').forEach(async e => e.classList.toggle('stopped', !await answers(e.dataset.check)));
+fetch('/aide/', { method: 'HEAD' }).then(r => { document.getElementById('doc').hidden = !r.ok; }, () => {});
+</script>
 </body>
 </html>
