@@ -243,7 +243,7 @@ You can then access the following service interfaces
 - **Adminer** to easily access and interact with the application data (http://localhost/adminer?server=rendezvous-db&username=citelibre&db=rendezvous password: rdv)
 - **Keycloak** to manage front-end and back-end authentication and single sign-on (http://localhost/keycloak/admin: admin/admin1234)
 - **Elasticsearch** to store all business-related app data (http://localhost/elasticsearch)
-- **Kibana** to display business analytics dashboards (http://localhost/kibana: lutece/RKOmBI1sWaa*SFm1gx*H)
+- **Kibana** to display business analytics dashboards (http://localhost/kibana, `dev` space). The `init-kibana` service installs the *Rendez-vous* dashboard, also shown in the back office of RendezVous (_Tableaux de bord Kibana_). With Lutece 8 the existing data are sent to Elasticsearch on demand: back office, _Production des données ElasticSearch / Kibana_, _Indexation complète_ on each line
 - **Mailpit** catches every email sent by the services (http://localhost/mailpit)
 
 Or simply go to http://localhost/ that will show a Portal to all deployed applications.

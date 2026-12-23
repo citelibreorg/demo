@@ -134,14 +134,29 @@ services:
       SERVER_BASEPATH: "/kibana"
       SERVER_REWRITEBASEPATH: true
       SERVER_PUBLICBASEURL: "http://localhost/kibana"
+      # no usage statistics sent to Elastic, and no banner about it
+      TELEMETRY_OPTIN: false
+      TELEMETRY_ALLOWCHANGINGOPTINSTATUS: false
       ELASTICSEARCH_HOSTS: '["http://citelibre-elastic:9200"]'
       ELASTICSEARCH_USERNAME: $ELASTICSEARCH_USERNAME
       ELASTICSEARCH_PASSWORD: $ELASTICSEARCH_PASSWORD
     links:
       - elasticsearch
+    networks:
+      - citelibre-network
+
+  # installs the dashboards (kibana/export.ndjson), then stops
+  init-kibana:
+    container_name: citelibre-init-kibana
+    image: kibana:8.18.4
+    depends_on:
+      - kibana
+    entrypoint: [ "sh", "/tmp/init.sh" ]
+    environment:
+      KIBANA_URL: http://citelibre-kibana:5601/kibana
     volumes:
-      - ./kibana/init.sh:/tmp/init.sh
-      - ./kibana/export.ndjson:/tmp/export.ndjson
+      - ./kibana/init.sh:/tmp/init.sh:ro
+      - ./kibana/export.ndjson:/tmp/export.ndjson:ro
     networks:
       - citelibre-network
 
