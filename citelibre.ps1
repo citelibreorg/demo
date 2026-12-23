@@ -27,6 +27,7 @@ Applications: $($Apps -join ', ') (default: rendezvous)
 
 Options (start):
   --lite             start a light platform: no Elasticsearch, Kibana, Solr, Matomo, Adminer
+                     (Solr is kept for participez, which needs it for its map)
   --version <x.y.z>  image version to run (default: CITELIBRE_IMAGE_VERSION of the app .env)
   --no-browser       do not open the browser
 "@
@@ -163,8 +164,11 @@ function Start-CiteLibre([string[]]$Arguments) {
     Assert-Image $app $version
 
     if ($lite) {
-        Write-Info 'Starting the light platform (MariaDB, Keycloak, httpd, Mailpit)'
-        Invoke-ComposePlatform up -d @LiteServices
+        # Particip'EZ reads the zones of its map in Solr
+        $services = $LiteServices
+        if ($app -eq 'participez') { $services += 'solr' }
+        Write-Info "Starting the light platform ($services)"
+        Invoke-ComposePlatform up -d @services
     } else {
         Write-Info 'Starting the platform (MariaDB, Keycloak, Elasticsearch, Kibana, Solr, Matomo, httpd, Mailpit)'
         Invoke-ComposePlatform up -d

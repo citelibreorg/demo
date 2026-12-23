@@ -64,14 +64,11 @@ CiteLibre is split into three sibling repositories (usually cloned side by side)
   `00-init.sql` dump (workflow 1, states 1-2, action 1, tasks 1-2 already taken).
   Workflow mails go to Mailpit (`mail.server=mailpit` in the image). Action icons are left
   NULL: the BO appointment list builds a broken relative URL for them.
-- `02-auth-keycloak.sql` (Particip'EZ) uses upserts on `core_datastore`: a dump exported from a
-  real instance already holds the plugin status keys, and a plain INSERT stops the import.
-- RendezVous (Lutece 8): `00-init.sql` is a Lutece 8 database (Keycloak authentication
-  included), taken over from the v7 dump by plugin-liquibase; the procedure is in the
-  `packaging` journal (`JOURNAL-MIGRATION-V8.md`, 2026-12-12). Liquibase runs nothing on it.
-- Lutece 7 apps log to a named volume `<app>-logs` (`CITELIBRE_DOCKER_VOLUME_PATH`), not a
-  host folder: a bind mount is created root-owned on Linux. Lutece 8 apps log to the
-  container output (`citelibre.sh logs <app>`).
+- RendezVous and Particip'EZ: `00-init.sql` is a Lutece 8 database (Keycloak authentication
+  included), taken over from the v7 dump by plugin-liquibase; the procedure is in
+  `REPRISE-BASE-V7.md` of the `packaging` repository. Liquibase runs nothing on it.
+- Particip'EZ needs Solr (map zones, assignment of the reports to a unit): `--lite` keeps it.
+- The applications log to the container output (`citelibre.sh logs <app>`).
 - Keycloak runs with `KC_CACHE: local`: the DB dump holds a stale `JGROUPS_PING` row.
 - Mailpit is only reachable through httpd (`/mailpit`), no host port is published.
   Volume paths are relative to the compose file (`../citelibre-common/...`): keep the

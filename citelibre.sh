@@ -26,6 +26,7 @@ Applications: ${APPS// /, } (default: rendezvous)
 
 Options (start):
   --lite             start a light platform: no Elasticsearch, Kibana, Solr, Matomo, Adminer
+                     (Solr is kept for participez, which needs it for its map)
   --version <x.y.z>  image version to run (default: CITELIBRE_IMAGE_VERSION of the app .env)
   --no-browser       do not open the browser
 EOF
@@ -113,9 +114,12 @@ start() {
   check_image "$app" "$version"
 
   if $lite; then
-    info "Starting the light platform (MariaDB, Keycloak, httpd, Mailpit)"
+    # Particip'EZ reads the zones of its map in Solr
+    local services=$LITE_SERVICES
+    if [ "$app" = participez ]; then services="$services solr"; fi
+    info "Starting the light platform ($services)"
     # shellcheck disable=SC2086
-    compose_platform up -d $LITE_SERVICES
+    compose_platform up -d $services
   else
     info "Starting the platform (MariaDB, Keycloak, Elasticsearch, Kibana, Solr, Matomo, httpd, Mailpit)"
     compose_platform up -d

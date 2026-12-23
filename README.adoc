@@ -82,7 +82,7 @@ The launcher takes a command, an application and options (`citelibre.cmd` takes 
 [source,bash]
 ----
 ./citelibre.sh                           # same as: ./citelibre.sh start rendezvous
-./citelibre.sh start rendezvous --lite   # light platform: no Elasticsearch, Kibana, Solr, Matomo, Adminer
+./citelibre.sh start rendezvous --lite   # light platform: no Elasticsearch, Kibana, Solr (kept for participez), Matomo, Adminer
 ./citelibre.sh start rendezvous --version 2.0.2   # another image version, local or on Docker Hub
 ./citelibre.sh status                    # list the CiteLibre containers
 ./citelibre.sh logs rendezvous           # follow the Lutece logs (application.log, error.log)
@@ -213,7 +213,9 @@ Commit both the script and the regenerated SQL. These are demo data only: the pr
 
 === Particip'EZ
 
-The Particip'EZ database comes with sample content: an *Incident reporting on public space* form with its *Reporting problems on public space* workflow, and blog articles.
+The Particip'EZ database comes with sample content: an *Incident reporting on public space* form with its *Reporting problems on public space* workflow, the map zones used to assign each report to a unit, and blog articles.
+
+The map zones are read in Solr: with `--lite`, the launcher keeps Solr for Particip'EZ.
 
 == 🔧 Docker Compose
 
@@ -277,7 +279,7 @@ The image version used is `CITELIBRE_IMAGE_VERSION` in `citelibre-rendezvous/.en
 CITELIBRE_IMAGE_VERSION=2.0.2 docker compose -f citelibre-rendezvous/docker-compose.yml up [-d]
 ----
 
-The databases are created on the first start only: `stop` / `start` (or `up` again) keeps the data, `down` removes it. The Lutece logs are in the `rendezvous-logs` named volume (`CITELIBRE_DOCKER_VOLUME_PATH` in the `.env`, which also accepts an absolute host path).
+The databases are created on the first start only: `stop` / `start` (or `up` again) keeps the data, `down` removes it. The Lutece logs go to the container output (`./citelibre.sh logs rendezvous`).
 
 === Launch a CiteLibre Particip'EZ instance
 
