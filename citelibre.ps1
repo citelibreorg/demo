@@ -29,6 +29,7 @@ Options (start):
   --lite             start a light platform: no Elasticsearch, Kibana, Solr, Matomo, Adminer
                      (Solr is kept for participez, which needs it for its map)
   --version <x.y.z>  image version to run (default: CITELIBRE_IMAGE_VERSION of the app .env)
+  --user-guide       also start the user guide (http://localhost/aide/), a separate container
   --no-browser       do not open the browser
 "@
 }
@@ -43,6 +44,14 @@ function Stop-WithError([string]$Message) {
 
 function Invoke-ComposePlatform { docker compose -f citelibre-platform/docker-compose.yml @args }
 function Invoke-ComposeApp([string]$App) { docker compose -f "citelibre-$App/docker-compose.yml" @args }
+
+# CITELIBRE_IMAGE_VERSION is set for the application: the guide has its own version
+function Invoke-ComposeGuide {
+    $version = $env:CITELIBRE_IMAGE_VERSION
+    $env:CITELIBRE_IMAGE_VERSION = $null
+    docker compose -f citelibre-user-guide/docker-compose.yml @args
+    $env:CITELIBRE_IMAGE_VERSION = $version
+}
 
 function Assert-App([string]$App) {
     if ($Apps -notcontains $App) { Stop-WithError "unknown application '$App' (expected: $($Apps -join ', '))" }
@@ -137,6 +146,7 @@ function Start-CiteLibre([string[]]$Arguments) {
     $lite = $false
     $version = ''
     $browser = $true
+    $guide = $false
     for ($i = 0; $i -lt $Arguments.Count; $i++) {
         switch -CaseSensitive ($Arguments[$i]) {
             '--lite' { $lite = $true }
@@ -146,6 +156,7 @@ function Start-CiteLibre([string[]]$Arguments) {
                 $version = $Arguments[$i]
             }
             '--no-browser' { $browser = $false }
+            '--user-guide' { $guide = $true }
             default {
                 if ($Arguments[$i].StartsWith('-')) { Show-Usage; exit 1 }
                 Assert-App $Arguments[$i]
@@ -181,6 +192,13 @@ function Start-CiteLibre([string[]]$Arguments) {
     if ($LASTEXITCODE -ne 0) { Stop-WithError "CiteLibre $app did not start, see the messages above." }
     Wait-Url "$BaseUrl/citelibre-$app/jsp/site/Portal.jsp" "citelibre-$app"
 
+    if ($guide) {
+        Write-Info 'Starting the user guide'
+        Invoke-ComposeGuide up -d
+        if ($LASTEXITCODE -ne 0) { Stop-WithError "the user guide did not start.`nBuild its image in the packaging repository: docker build -t citelibre/user-guide:1.0.0-SNAPSHOT citelibre-user-guide" }
+        Wait-Url "$BaseUrl/aide/" 'citelibre-user-guide'
+    }
+
     @"
 
 CiteLibre $app is ready:
@@ -197,6 +215,7 @@ Stop with citelibre.cmd stop (data is kept), start from scratch with citelibre.c
 function Stop-CiteLibre {
     Assert-Docker
     foreach ($app in $Apps) { Invoke-ComposeApp $app stop }
+    Invoke-ComposeGuide stop
     Invoke-ComposePlatform stop
 }
 
@@ -206,6 +225,7 @@ function Reset-CiteLibre {
     if ($answer -notmatch '^[yYoO]') { exit 0 }
     # Applications first: they use the network created by the platform
     foreach ($app in $Apps) { Invoke-ComposeApp $app down --volumes --remove-orphans }
+    Invoke-ComposeGuide down --volumes --remove-orphans
     Invoke-ComposePlatform down --volumes --remove-orphans
 }
 

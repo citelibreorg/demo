@@ -28,6 +28,7 @@ Options (start):
   --lite             start a light platform: no Elasticsearch, Kibana, Solr, Matomo, Adminer
                      (Solr is kept for participez, which needs it for its map)
   --version <x.y.z>  image version to run (default: CITELIBRE_IMAGE_VERSION of the app .env)
+  --user-guide       also start the user guide (http://localhost/aide/), a separate container
   --no-browser       do not open the browser
 EOF
 }
@@ -36,6 +37,8 @@ info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31mError:\033[0m %s\n' "$*" >&2; exit 1; }
 
 compose_platform() { docker compose -f citelibre-platform/docker-compose.yml "$@"; }
+# CITELIBRE_IMAGE_VERSION is exported for the application: the guide has its own version
+compose_guide() { env -u CITELIBRE_IMAGE_VERSION docker compose -f citelibre-user-guide/docker-compose.yml "$@"; }
 compose_app() { local app=$1; shift; docker compose -f "citelibre-$app/docker-compose.yml" "$@"; }
 
 check_app() {
@@ -95,12 +98,13 @@ open_browser() {
 }
 
 start() {
-  local app=rendezvous lite=false version="" browser=true
+  local app=rendezvous lite=false version="" browser=true guide=false
   while [ $# -gt 0 ]; do
     case $1 in
       --lite) lite=true ;;
       --version) [ $# -ge 2 ] || fail "--version needs a value"; version=$2; shift ;;
       --no-browser) browser=false ;;
+      --user-guide) guide=true ;;
       -*) usage; exit 1 ;;
       *) check_app "$1"; app=$1 ;;
     esac
@@ -130,6 +134,12 @@ start() {
   compose_app "$app" up -d
   wait_url "$BASE_URL/citelibre-$app/jsp/site/Portal.jsp" "citelibre-$app"
 
+  if $guide; then
+    info "Starting the user guide"
+    compose_guide up -d || fail "the user guide did not start. Build its image in the packaging repository: docker build -t citelibre/user-guide:1.0.0-SNAPSHOT citelibre-user-guide"
+    wait_url "$BASE_URL/aide/" citelibre-user-guide
+  fi
+
   cat <<EOF
 
 CiteLibre $app is ready:
@@ -147,6 +157,7 @@ stop() {
   check_docker
   local app
   for app in $APPS; do compose_app "$app" stop; done
+  compose_guide stop
   compose_platform stop
 }
 
@@ -157,6 +168,7 @@ reset() {
   [[ $answer == [yYoO]* ]] || exit 0
   # Applications first: they use the network created by the platform
   for app in $APPS; do compose_app "$app" down --volumes --remove-orphans; done
+  compose_guide down --volumes --remove-orphans
   compose_platform down --volumes --remove-orphans
 }
 

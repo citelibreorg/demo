@@ -1,0 +1,17 @@
+# User guide of the CiteLibre applications, optional: http://localhost/aide/
+name: citelibre-user-guide
+services:
+
+  user-guide:
+    container_name: citelibre-user-guide
+    image: citelibre/user-guide:${CITELIBRE_IMAGE_VERSION}
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - citelibre-network
+
+networks:
+  citelibre-network:
+    external: true
+    name: citelibre-network
