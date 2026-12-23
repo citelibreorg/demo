@@ -83,7 +83,6 @@ The launcher takes a command, an application and options (`citelibre.cmd` takes 
 ----
 ./citelibre.sh                           # same as: ./citelibre.sh start rendezvous
 ./citelibre.sh start rendezvous --lite   # light platform: no Elasticsearch, Kibana, Solr (kept for participez), Matomo, Adminer
-./citelibre.sh start rendezvous --user-guide   # with the user guide on http://localhost/aide/ (separate container)
 ./citelibre.sh start rendezvous --version 2.0.2   # another image version, local or on Docker Hub
 ./citelibre.sh status                    # list the CiteLibre containers
 ./citelibre.sh logs rendezvous           # follow the Lutece logs (application.log, error.log)
@@ -246,6 +245,7 @@ You can then access the following service interfaces
 - **Elasticsearch** to store all business-related app data (http://localhost/elasticsearch)
 - **Kibana** to display business analytics dashboards (http://localhost/kibana, `dev` space). The `init-kibana` service installs the *Rendez-vous* dashboard, also shown in the back office of RendezVous (_Tableaux de bord Kibana_). With Lutece 8 the existing data are sent to Elasticsearch on demand: back office, _Production des données ElasticSearch / Kibana_, _Indexation complète_ on each line
 - **Mailpit** catches every email sent by the services (http://localhost/mailpit)
+- **User documentation** for the users and the agents (http://localhost/aide/), optional: `./scripts/deploy-demo.sh` in the https://github.com/citelibreorg/doc[doc] repository
 
 Or simply go to http://localhost/ that will show a Portal to all deployed applications.
 
