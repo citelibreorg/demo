@@ -42,7 +42,17 @@ MAILS = {
         '<p>Vous pouvez reprendre un rendez-vous en ligne à tout moment.</p>'
         '<p>Le service accueil</p>'),
 }
-# change status task of the cancel action (no action icons: the BO list builds a broken relative URL for them)
+# Icons of the actions run by an agent: the Lutece 8 back office shows a button with its icon only,
+# the name of the action is the tooltip. White lines, drawn on the blue button: (id, name, paths)
+ICONS = {
+    'honoured': (101, 'Rendez-vous honoré', '<path d="M5 12l5 5L20 7"/>'),
+    'absent': (102, 'Usager absent', '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M17 9l5 5M22 9l-5 5"/>'),
+    'cancel': (103, 'Annuler le rendez-vous', '<path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4M10 14l4 4M14 14l-4 4"/>'),
+}
+ICON_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" '
+            'stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>')
+
+# change status task of the cancel action
 TASK_CANCEL_STATUS = 6
 
 # ---------------------------------------------------------------- forms
@@ -117,6 +127,8 @@ def check_booking(b):
     assert not any(minutes(c0) <= t < minutes(c1) for c0, c1 in form['closed']), b
 
 
+icons = ',\n'.join("(%d, '%s', 'image/svg+xml', '%s', 20, 20)" % (i, n, ICON_SVG % d) for i, n, d in ICONS.values())
+
 out = []
 w = out.append
 w(f"""-- CiteLibre RendezVous demo data: an appointment workflow that sends emails (caught by
@@ -140,12 +152,15 @@ INSERT INTO workflow_state (id_state, name, description, id_workflow, is_initial
 ({ST_ABSENT}, 'Absent', 'L''usager ne s''est pas présenté', {WF}, 0, 0, NULL, 3, UUID()),
 ({ST_CANCELLED}, 'Annulé', 'Rendez-vous annulé par l''usager ou par un agent', {WF}, 0, 0, NULL, 4, UUID());
 
+INSERT INTO workflow_icon (id_icon, name, mime_type, file_value, width, height) VALUES
+{icons};
+
 -- Confirmation: automatic reflexive action of the initial state, run when the appointment is created
 INSERT INTO workflow_action (id_action, name, description, id_workflow, id_state_after, id_alternative_state_after, id_icon, is_automatic, is_mass_action, display_order, is_automatic_reflexive_action, uid_action) VALUES
 ({AC_CONFIRM}, 'Confirmation', 'Envoi du mail de confirmation à la création du rendez-vous', {WF}, {ST_UPCOMING}, -1, NULL, 0, 0, 1, 1, UUID()),
-({AC_HONOURED}, 'Rendez-vous honoré', 'L''usager est venu : envoi d''un mail de remerciement', {WF}, {ST_HONOURED}, -1, NULL, 0, 1, 2, 0, UUID()),
-({AC_ABSENT}, 'Usager absent', 'L''usager ne s''est pas présenté : envoi d''un mail l''invitant à reprendre rendez-vous', {WF}, {ST_ABSENT}, -1, NULL, 0, 1, 3, 0, UUID()),
-({AC_CANCEL}, 'Annuler le rendez-vous', 'Libère le créneau et envoie un mail d''annulation (aussi déclenchée par le lien d''annulation du mail de confirmation)', {WF}, {ST_CANCELLED}, -1, NULL, 0, 0, 4, 0, UUID());
+({AC_HONOURED}, 'Rendez-vous honoré', 'L''usager est venu : envoi d''un mail de remerciement', {WF}, {ST_HONOURED}, -1, {ICONS['honoured'][0]}, 0, 1, 2, 0, UUID()),
+({AC_ABSENT}, 'Usager absent', 'L''usager ne s''est pas présenté : envoi d''un mail l''invitant à reprendre rendez-vous', {WF}, {ST_ABSENT}, -1, {ICONS['absent'][0]}, 0, 1, 3, 0, UUID()),
+({AC_CANCEL}, 'Annuler le rendez-vous', 'Libère le créneau et envoie un mail d''annulation (aussi déclenchée par le lien d''annulation du mail de confirmation)', {WF}, {ST_CANCELLED}, -1, {ICONS['cancel'][0]}, 0, 0, 4, 0, UUID());
 
 INSERT INTO workflow_action_state_before (id_action, id_state_before) VALUES
 ({AC_CONFIRM}, {ST_UPCOMING}), ({AC_HONOURED}, {ST_UPCOMING}), ({AC_ABSENT}, {ST_UPCOMING}), ({AC_CANCEL}, {ST_UPCOMING});

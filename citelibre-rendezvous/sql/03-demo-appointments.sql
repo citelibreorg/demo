@@ -19,12 +19,17 @@ INSERT INTO workflow_state (id_state, name, description, id_workflow, is_initial
 (5, 'Absent', 'L''usager ne s''est pas présenté', 2, 0, 0, NULL, 3, UUID()),
 (6, 'Annulé', 'Rendez-vous annulé par l''usager ou par un agent', 2, 0, 0, NULL, 4, UUID());
 
+INSERT INTO workflow_icon (id_icon, name, mime_type, file_value, width, height) VALUES
+(101, 'Rendez-vous honoré', 'image/svg+xml', '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>', 20, 20),
+(102, 'Usager absent', 'image/svg+xml', '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M17 9l5 5M22 9l-5 5"/></svg>', 20, 20),
+(103, 'Annuler le rendez-vous', 'image/svg+xml', '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4M10 14l4 4M14 14l-4 4"/></svg>', 20, 20);
+
 -- Confirmation: automatic reflexive action of the initial state, run when the appointment is created
 INSERT INTO workflow_action (id_action, name, description, id_workflow, id_state_after, id_alternative_state_after, id_icon, is_automatic, is_mass_action, display_order, is_automatic_reflexive_action, uid_action) VALUES
 (2, 'Confirmation', 'Envoi du mail de confirmation à la création du rendez-vous', 2, 3, -1, NULL, 0, 0, 1, 1, UUID()),
-(3, 'Rendez-vous honoré', 'L''usager est venu : envoi d''un mail de remerciement', 2, 4, -1, NULL, 0, 1, 2, 0, UUID()),
-(4, 'Usager absent', 'L''usager ne s''est pas présenté : envoi d''un mail l''invitant à reprendre rendez-vous', 2, 5, -1, NULL, 0, 1, 3, 0, UUID()),
-(5, 'Annuler le rendez-vous', 'Libère le créneau et envoie un mail d''annulation (aussi déclenchée par le lien d''annulation du mail de confirmation)', 2, 6, -1, NULL, 0, 0, 4, 0, UUID());
+(3, 'Rendez-vous honoré', 'L''usager est venu : envoi d''un mail de remerciement', 2, 4, -1, 101, 0, 1, 2, 0, UUID()),
+(4, 'Usager absent', 'L''usager ne s''est pas présenté : envoi d''un mail l''invitant à reprendre rendez-vous', 2, 5, -1, 102, 0, 1, 3, 0, UUID()),
+(5, 'Annuler le rendez-vous', 'Libère le créneau et envoie un mail d''annulation (aussi déclenchée par le lien d''annulation du mail de confirmation)', 2, 6, -1, 103, 0, 0, 4, 0, UUID());
 
 INSERT INTO workflow_action_state_before (id_action, id_state_before) VALUES
 (2, 3), (3, 3), (4, 3), (5, 3);
