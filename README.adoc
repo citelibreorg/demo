@@ -297,7 +297,17 @@ docker compose -f citelibre-participez/docker-compose.yml up [-d]
 - Front office at http://localhost/citelibre-participez/jsp/site/Portal.jsp : test@citelibre.org/citelibre
 
 === Launch a CiteLibre Service'EZ instance
-**TODO**: the Service'EZ package is not complete yet in the `packaging` repository, and has no demo data set.
+Same as RendezVous, with the `citelibre/packaging-serviceez` image (`mvn clean package -Passembly,serviceez,docker` in the `packaging` repository). There is no demo data set yet: the form list is empty, create a form in the back office first.
+
+[source,bash]
+----
+./citelibre.sh start serviceez
+# or
+docker compose -f citelibre-serviceez/docker-compose.yml up [-d]
+----
+
+- Back office at http://localhost/citelibre-serviceez/jsp/admin/AdminMenu.jsp : admin@citelibre.org/citelibre
+- Front office at http://localhost/citelibre-serviceez/jsp/site/Portal.jsp : test@citelibre.org/citelibre
 
 == 🧪 End-to-end tests
 
