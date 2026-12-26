@@ -120,6 +120,8 @@ The demo starts with ready-made data, so there is something to show right away. 
 
 Every email sent by the services is caught by Mailpit (http://localhost/mailpit): nothing leaves the demo, any address can be used.
 
+To try the account creation of a resident, use the _Enregistrement_ link of the sign-in page with any address, open the mail in Mailpit, follow its link and choose a password.
+
 === RendezVous: appointments
 
 Three appointment forms, opened from two months ago to one year ahead:
