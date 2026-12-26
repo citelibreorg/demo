@@ -161,7 +161,7 @@ services:
       - citelibre-network
 
   keycloak:
-    image: keycloak/keycloak:26.3.3-0
+    image: keycloak/keycloak:26.8.4-2
     container_name: citelibre-keycloak
     depends_on:
       init-keycloak-db:
@@ -173,7 +173,7 @@ services:
       KC_HOSTNAME: http://localhost/keycloak
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: true
       KC_PROXY_HEADERS: forwarded
-      # single node: no cluster discovery (the DB dump holds a stale JGROUPS_PING member)
+      # single node: no cluster discovery
       KC_CACHE: local
 
       KC_HEALTH_ENABLED: $KC_HEALTH_ENABLED
@@ -198,7 +198,7 @@ services:
       DB_SCHEMA: $KEYCLOAK_DB_SCHEMA
     volumes:
       - ./keycloak/themes/citelibre:/opt/keycloak/themes/citelibre
-    entrypoint: "/opt/keycloak/bin/kc.sh --spi-login-protocol-openid-connect-legacy-logout-redirect-uri=true start"
+    entrypoint: "/opt/keycloak/bin/kc.sh start"
     networks:
       - citelibre-network
 
