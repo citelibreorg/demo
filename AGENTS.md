@@ -70,8 +70,8 @@ CiteLibre is split into three sibling repositories (usually cloned side by side)
 - Particip'EZ needs Solr (map zones, assignment of the reports to a unit): `--lite` keeps it.
 - The applications log to the container output (`citelibre.sh logs <app>`).
 - Keycloak runs with `KC_CACHE: local` (single node). Its dump is already at the version of the
-  image, the same as in `ops` (plus the port of WonSaaGa): regenerate both when the version
-  changes. In `httpd.conf`, keep the slash on both sides of the `/keycloak/` proxy: recent
+  image: regenerate it when the version changes. `ops` has no dump, it creates its realms from
+  JSON files: report there a change of the settings of the realms or of the clients. In `httpd.conf`, keep the slash on both sides of the `/keycloak/` proxy: recent
   versions answer 400 to `//realms/...`. The redirect URI `/*` covers every application behind
   httpd; one on another port needs its own.
 - Mailpit is only reachable through httpd (`/mailpit`), no host port is published.

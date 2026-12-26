@@ -211,7 +211,7 @@ cd ../..
 ./citelibre.sh reset && ./citelibre.sh
 ----
 
-Commit both the script and the regenerated SQL. These are demo data only: the production deployment (`ops` repository) starts empty and must not get them.
+Commit both the script and the regenerated SQL. These are demo data only: the production deployment (`ops` repository) starts empty and must not get them. The same goes for the Keycloak accounts and secrets, which are public here: `ops` generates its own.
 
 === Particip'EZ
 
@@ -329,6 +329,8 @@ See `tests/readme.adoc` for more details.
 Comprehensive documentation is available at:
 
 🌐 https://citelibre.org
+
+Step by step help, in French, for the residents and the agents, and for the IT team that deploys CiteLibre on Kubernetes: https://github.com/citelibreorg/doc[doc] repository.
 
 == 🤝 Contributing
 
