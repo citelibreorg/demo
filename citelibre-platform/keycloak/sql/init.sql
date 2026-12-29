@@ -4007,7 +4007,7 @@ CREATE TABLE `REALM` (
 
 LOCK TABLES `REALM` WRITE;
 /*!40000 ALTER TABLE `REALM` DISABLE KEYS */;
-INSERT INTO `REALM` VALUES ('citelibre_backoffice',60,300,300,'keycloak.v3','keycloak.v2','keycloak',0x01,0x00,0,'citelibre','citelibre_backoffice',0,NULL,0x00,0x00,0x00,0x00,'EXTERNAL',1800,36000,0x00,0x00,'a6c20c61-1a04-49b9-b18f-f02f91ee3c83',1800,0x00,NULL,0x00,0x00,0x00,0x00,0,1,30,6,'HmacSHA1','totp','7ab2124f-def5-46e2-b127-2a19a1293a6f','5b2590c3-2295-45ca-a570-e753369f86cf','202765fa-33b5-410d-9407-9ae3d28c9a1b','cf911d31-4968-4d58-8016-e7788ff904d0','dea2f890-064b-423c-bdce-6582eb747b0f',2592000,0x00,900,0x01,0x00,'20945af7-f60e-40c7-a1e8-7c27fe534f43',0,0x00,0,0,'954b7409-9776-4a03-a57a-4b821a506bb3','Back Office'),
+INSERT INTO `REALM` VALUES ('citelibre_backoffice',60,300,300,'keycloak.v3','keycloak.v2','keycloak',0x01,0x00,0,'citelibre','citelibre_backoffice',0,NULL,0x00,0x00,0x00,0x00,'EXTERNAL',1800,36000,0x00,0x00,'a6c20c61-1a04-49b9-b18f-f02f91ee3c83',1800,0x01,'fr',0x00,0x00,0x00,0x00,0,1,30,6,'HmacSHA1','totp','7ab2124f-def5-46e2-b127-2a19a1293a6f','5b2590c3-2295-45ca-a570-e753369f86cf','202765fa-33b5-410d-9407-9ae3d28c9a1b','cf911d31-4968-4d58-8016-e7788ff904d0','dea2f890-064b-423c-bdce-6582eb747b0f',2592000,0x00,900,0x01,0x00,'20945af7-f60e-40c7-a1e8-7c27fe534f43',0,0x00,0,0,'954b7409-9776-4a03-a57a-4b821a506bb3','Back Office'),
 ('master',60,300,60,NULL,NULL,NULL,0x01,0x00,0,NULL,'master',0,NULL,0x00,0x00,0x00,0x00,'EXTERNAL',1800,36000,0x00,0x00,'eabd59b2-33cc-4adc-9a53-3d430f9afeb5',1800,0x00,NULL,0x00,0x00,0x00,0x00,0,1,30,6,'HmacSHA1','totp','68e10f8f-ee12-4bc1-afe1-b95327619e38','7bfc9c6a-2a40-48e4-8330-ef101bec5feb','673aef93-5589-4e70-8298-129f631154ce','340304d5-af3e-4678-b425-20ceba497178','7048876d-c317-419e-a65b-8694caaab3ef',2592000,0x00,900,0x01,0x00,'31be78b4-e9c6-498b-b2b7-c3674a01c069',0,0x00,0,0,'65dccacf-34da-42c4-ac03-7092d3352aaf','Keycloak'),
 ('Paris',60,300,300,'keycloak.v3','keycloak.v2','keycloak',0x01,0x00,0,'citelibre','citelibre_frontoffice',0,'length(12) and notUsername(undefined) and notEmail(undefined)',0x01,0x00,0x01,0x00,'EXTERNAL',1800,36000,0x00,0x01,'0223e96b-970c-4c51-b5a4-8506a6796495',1800,0x01,'fr',0x01,0x00,0x00,0x00,0,1,30,6,'HmacSHA1','totp','e138699f-85eb-4deb-b468-89700860bdc9','a2a6d8b2-1b6b-4228-9eaa-101d075f985c','3ed66797-d897-42ed-beae-604c69e16b50','62c005f5-e49f-45d6-9940-73e9fa2e94a8','073dcf56-7d66-4cd1-86f0-beb90e10e15a',2592000,0x00,900,0x01,0x00,'d951a7b7-a7fc-4f02-8a9b-0173f2465007',0,0x00,0,0,'7d99c081-e4a1-42c6-83a7-5008d7f54890','CiteLibre');
 /*!40000 ALTER TABLE `REALM` ENABLE KEYS */;
@@ -4365,7 +4365,8 @@ CREATE TABLE `REALM_SUPPORTED_LOCALES` (
 
 LOCK TABLES `REALM_SUPPORTED_LOCALES` WRITE;
 /*!40000 ALTER TABLE `REALM_SUPPORTED_LOCALES` DISABLE KEYS */;
-INSERT INTO `REALM_SUPPORTED_LOCALES` VALUES ('citelibre_backoffice',''),
+INSERT INTO `REALM_SUPPORTED_LOCALES` VALUES ('citelibre_backoffice','en'),
+('citelibre_backoffice','fr'),
 ('Paris','en'),
 ('Paris','fr');
 /*!40000 ALTER TABLE `REALM_SUPPORTED_LOCALES` ENABLE KEYS */;
